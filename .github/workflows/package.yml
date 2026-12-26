@@ -36,12 +36,20 @@ jobs:
   install:
     needs: update
     if: always() && needs.update.result != 'failure'
-    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ macos-latest, ubuntu-latest ]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
           ref: master
+      # Ubuntu runners ship Homebrew, but do not put it on the PATH.
+      - name: Put Linux Homebrew on the PATH
+        if: runner.os == 'Linux'
+        run: echo /home/linuxbrew/.linuxbrew/bin >> "$GITHUB_PATH"
       - name: Install and test the formula
         env:
           HOMEBREW_NO_AUTO_UPDATE: "1"
