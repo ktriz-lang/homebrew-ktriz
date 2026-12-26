@@ -1,8 +1,8 @@
 class Ktriz < Formula
   desc "TRIZ as a type-safe Kotlin DSL, command-line tool"
   homepage "https://ktriz.dev"
-  url "https://github.com/ktriz-lang/kTRIZ/releases/download/v0.6.0/ktriz-0.6.0.zip"
-  sha256 "3f274a05c1679ea1c23c577ee6c7a5baea19a70bd4308a3c05a50cc08f4eb640"
+  url "https://github.com/ktriz-lang/kTRIZ/releases/download/v0.7.1/ktriz-0.7.1.zip"
+  sha256 "f3a9fa07ef340a34f005fd9cf87712e8298aa2df40eb6790c8dd52bf5374339f"
   license "Apache-2.0"
 
   depends_on "openjdk@21"
