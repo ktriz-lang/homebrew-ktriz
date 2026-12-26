@@ -1,0 +1,53 @@
+name: Package
+
+on:
+  push:
+    branches: [ master ]
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: package
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Point at the latest release
+        run: python3 scripts/update.py Formula/ktriz.rb
+      - name: Commit and push
+        run: |
+          git diff --quiet -- Formula/ktriz.rb && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "ktriz: update to the latest release" -- Formula/ktriz.rb
+          git push
+
+  install:
+    needs: update
+    if: always() && needs.update.result != 'failure'
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+      - name: Install and test the formula
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+        run: |
+          brew tap-new --no-git local/test
+          cp Formula/ktriz.rb "$(brew --repository local/test)/Formula/"
+          brew trust local/test || true
+          brew install local/test/ktriz
+          brew test local/test/ktriz

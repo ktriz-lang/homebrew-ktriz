@@ -1,0 +1,12 @@
+= homebrew-ktriz
+
+Homebrew tap for https://ktriz.dev[kTRIZ], TRIZ as a type-safe Kotlin DSL.
+
+[source,bash]
+----
+brew install ktriz-lang/ktriz/ktriz
+----
+
+The formula installs the release ZIP and Homebrew's `openjdk@21`.
+A scheduled workflow points the formula at the latest release every six hours.
+It is tested on macOS; Linuxbrew is untested.
